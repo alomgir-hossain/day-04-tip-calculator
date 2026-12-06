@@ -9,6 +9,12 @@ const perPersonEl = document.querySelector("#per-person");
 const errorEl = document.querySelector("#error");
 const resetBtn = document.querySelector("#reset");
 
+[peopleInput].forEach((input) => {
+    input.addEventListener("focus", () => {
+        input.select();
+    })
+})
+
 let tipPercent = 0;
 
 const formatMoney = (amount) => {
@@ -87,5 +93,19 @@ customTipInput.addEventListener("input", () => {
 
 billInput.addEventListener("input", calculate);
 peopleInput.addEventListener("input", calculate);
+
+resetBtn.addEventListener("click", () => {
+    billInput.value = "";
+    customTipInput.value = "";
+    peopleInput.value = 1;
+    tipPercent = 0;
+
+    tipButtons.forEach((btn) => {
+        btn.classList.remove("active");
+    })
+
+    calculate();
+    billInput.focus();
+})
 
 calculate();

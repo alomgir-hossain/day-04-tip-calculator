@@ -19,6 +19,19 @@ body {
     padding: 16px;
 }
 
+/* Hide the spinner arrows in Chrome, Safari, and Edge */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Hide the spinner arrows in Firefox */
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
 /* Calculator Card */
 .calculator {
     background-color: #fff;
@@ -83,9 +96,9 @@ input:focus {
 
 .error {
     color: #c0392b;
-    font-size: 0,9rem;
+    font-size: 0, 9rem;
     min-height: 1.3em;
-    margin-top: 8px;;
+    margin-top: 8px;
 }
 
 /* Results */
@@ -125,4 +138,10 @@ input:focus {
 
 #reset:hover {
     background: #bfd0d0;
+}
+
+.tip-btn:focus-visible,
+#reset:focus-visible {
+    outline: 3px solid #1b9e93;
+    outline-offset: 2px;
 }

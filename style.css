@@ -81,6 +81,13 @@ input:focus {
     background-color: #1b9e93;
 }
 
+.error {
+    color: #c0392b;
+    font-size: 0,9rem;
+    min-height: 1.3em;
+    margin-top: 8px;;
+}
+
 /* Results */
 .results {
     background: #1f4f4f;

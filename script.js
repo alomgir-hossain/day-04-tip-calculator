@@ -6,6 +6,7 @@ const tipButtons = document.querySelectorAll(".tip-btn");
 const tipAmountEl = document.querySelector("#tip-amount");
 const totalAmountEl = document.querySelector("#total-amount");
 const perPersonEl = document.querySelector("#per-person");
+const errorEl = document.querySelector("#error");
 const resetBtn = document.querySelector("#reset");
 
 let tipPercent = 0;
@@ -14,9 +15,35 @@ const formatMoney = (amount) => {
     return `$${amount.toFixed(2)}`;
 }
 
+const validation = (bill, tip, people) => {
+    if (Number.isNaN(bill) || bill < 0) {
+        return "Bill cannot be negative.";
+    }
+
+    if (Number.isNaN(tip) || tip < 0 || tip > 100) {
+        return "Tip must be between 0 and 100.";
+    }
+
+    if (!Number.isInteger(people) || people < 1) {
+        return "People must be a whole number, 1 or more.";
+    }
+    return "";
+}
+
 const calculate = () => {
     const bill = Number(billInput.value);
     const people = Number(peopleInput.value);
+
+    const message = validation(bill, tipPercent, people);
+    errorEl.textContent = message;
+
+    if (message != "") {
+        tipAmountEl.textContent = formatMoney(0);
+        totalAmountEl.textContent = formatMoney(0);
+        perPersonEl.textContent = formatMoney(0);
+
+        return;
+    }
 
     const tipAmount = bill * (tipPercent / 100);
     const total = bill + tipAmount;

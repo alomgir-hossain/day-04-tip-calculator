@@ -8,13 +8,33 @@ const totalAmountEl = document.querySelector("#total-amount");
 const perPersonEl = document.querySelector("#per-person");
 const resetBtn = document.querySelector("#reset");
 
-let tipPercent = 0;
+let tipPercent = 20;
 
-const readInputs = () => {
+const formatMoney = (amount) => {
+    return `$${amount.toFixed(2)}`;
+}
+
+const calculate = () => {
     const bill = Number(billInput.value);
     const people = Number(peopleInput.value);
+
+    const tipAmount = bill * (tipPercent / 100);
+    const total = bill + tipAmount;
+    const perPerson = total / people;
+
+    tipAmountEl.textContent = formatMoney(tipAmount);
+    totalAmountEl.textContent = formatMoney(total);
+    perPersonEl.textContent = formatMoney(perPerson);
+
+    if (people <= 0 || people == null) {
+        perPersonEl.textContent = "$0.00";
+    }
+
+
     console.log("bill:", bill, "tip:", tipPercent, "people:", people);
 }
 
-billInput.addEventListener("input", readInputs);
-peopleInput.addEventListener("input", readInputs);
+billInput.addEventListener("input", calculate);
+peopleInput.addEventListener("input", calculate);
+
+calculate();

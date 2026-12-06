@@ -65,7 +65,7 @@ input:focus {
     gap: 10px;
 }
 
-.tip-button {
+.tip-btn {
     padding: 12px;
     font-size: 1.1rem;
     font-weight: 700;
@@ -77,7 +77,7 @@ input:focus {
     transition: background 0.2s;
 }
 
-.tip-button.active {
+.tip-btn.active {
     background-color: #1b9e93;
 }
 

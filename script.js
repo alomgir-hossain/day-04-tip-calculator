@@ -2,13 +2,13 @@
 const billInput = document.querySelector("#bill");
 const peopleInput = document.querySelector("#people");
 const customTipInput = document.querySelector("#custom-tip");
-const tipButtons = document.querySelector(".tip-btn");
+const tipButtons = document.querySelectorAll(".tip-btn");
 const tipAmountEl = document.querySelector("#tip-amount");
 const totalAmountEl = document.querySelector("#total-amount");
 const perPersonEl = document.querySelector("#per-person");
 const resetBtn = document.querySelector("#reset");
 
-let tipPercent = 20;
+let tipPercent = 0;
 
 const formatMoney = (amount) => {
     return `$${amount.toFixed(2)}`;
@@ -33,6 +33,30 @@ const calculate = () => {
 
     console.log("bill:", bill, "tip:", tipPercent, "people:", people);
 }
+
+tipButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        tipPercent = Number(button.dataset.tip);
+
+        tipButtons.forEach((btn) => {
+            btn.classList.remove("active");
+        })
+        button.classList.add("active");
+
+        customTipInput.value = "";
+        calculate();
+    })
+})
+
+customTipInput.addEventListener("input", () => {
+    tipPercent = Number(customTipInput.value);
+
+    tipButtons.forEach((btn) => {
+        btn.classList.remove("active");
+    })
+
+    calculate();
+})
 
 billInput.addEventListener("input", calculate);
 peopleInput.addEventListener("input", calculate);
